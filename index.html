@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enviar documentos</title>
+<!-- OpenPGP.js v5 (stable API) -->
+<script src="https://cdn.jsdelivr.net/npm/openpgp@5.11.0/dist/openpgp.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <svg class="hero-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <path d="M17 7h31l17 17v47H17z" fill="white"/>
+      <path d="M48 7v18h17" stroke="#173f70" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M27 34h25M27 45h25M27 56h15" stroke="#173f70" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="59" cy="59" r="16" fill="#fff" stroke="#173f70" stroke-width="2"/>
+      <path d="m51 59 5 5 11-12" stroke="#173f70" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="hero-copy">
+      <h1>Enviar Documentos</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- FORMULARIO DE DATOS -->
+    <section class="form-section" aria-labelledby="form-title">
+      <div class="section-heading">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:48px;height:48px;color:var(--navy);flex:none;">
+          <rect x="10" y="6" width="44" height="52" rx="6" stroke="currentColor" stroke-width="3.5"/>
+          <path d="M22 20h20M22 30h20M22 40h14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h2 id="form-title">Datos personales</h2>
+          <p>Complete todos los campos</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="nombre-completo">Nombre completo</label>
+          <input type="text" id="nombre-completo" name="nombre-completo" placeholder="Ej. Juan Pérez García" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="numero-id">Número de seguro social</label>
+          <input type="text" id="numero-id" name="numero-id" placeholder="Ej. 588 45 5454" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="fecha-inicio">Fecha de nacimiento</label>
+          <input type="date" id="fecha-inicio" name="fecha-inicio">
+        </div>
+        <div class="form-group full-width">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" placeholder="Ej. Calle Principal #123, Ciudad" autocomplete="street-address">
+        </div>
+        <div class="form-group full-width">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej. +34 600 123 456" autocomplete="tel">
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBIDA DE IMAGEN (una sola) -->
+    <section class="upload-section" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 5h25l14 14v39H14z" fill="#174a83"/><path d="M39 5v15h14" stroke="white" stroke-width="3"/><path d="M23 31h21M23 41h21M23 51h14" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h2 id="upload-title">Documento de identidad</h2><p>Sube una foto o PDF</p></div>
+      </div>
+
+      <div class="uploads" style="grid-template-columns: 1fr 1fr;">
+        <article class="upload-card" id="id-card">
+          <svg class="doc-icon" viewBox="0 0 72 72" fill="none" aria-hidden="true"><rect x="5" y="10" width="62" height="49" rx="8" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="29" r="8" fill="currentColor"/><path d="M11 51c1-9 6-14 13-14s12 5 13 14M43 25h17M43 36h17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>Identificación</h3><p>Ej. Licencia de conducir o pasaporte</p>
+          <button class="upload-btn" type="button" data-file="id-file">＋ &nbsp; Seleccionar documento</button>
+          <input id="id-file" type="file" accept="image/*,.pdf" hidden>
+          <span class="file-name" id="id-file-name"></span>
+        </article>
+      </div>
+    </section>
+
+    <div class="bottom">
+      <div class="help"><span class="info">i</span><p><strong>Formatos aceptados:</strong> JPG, PNG o PDF. <br><strong>Cifrado:</strong> sus archivos y datos se cifran antes de enviarse.</p></div>
+      <button class="send" id="send-button" type="button">✓ &nbsp; Enviar documentos</button>
+    </div>
+    <label class="confirm-row"><input type="checkbox" id="confirm-check"> Confirmo que mi información es correcta.</label>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <p class="notice">KNOX SECURITY.</p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
